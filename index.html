@@ -196,7 +196,7 @@ header{background:#050a07;-webkit-backdrop-filter:none;backdrop-filter:none}
 .btn.sec::after{content:"\2192";margin-left:10px;display:inline-block;transition:transform .35s cubic-bezier(.22,.8,.2,1)}
 .btn.sec:hover{transform:translateY(-3px);color:#00ff00}
 .btn.sec:hover::after{transform:translateX(8px)}
-nav li>a.talk{margin-left:8px;padding:9px 20px;border-radius:9999px;background:linear-gradient(120deg,#042b16 0%,#0fa95e 55%,#00ff66 130%) 0 0/160% 100%;border:1.5px solid #2bdc8a;color:#fff;font-weight:600;font-size:14px;box-shadow:0 0 18px rgba(43,220,138,.32),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s,background-position .35s,border-color .25s,box-shadow .25s}
+nav li>a.talk{display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;margin-left:10px;padding:11px 22px;border-radius:9999px;background:linear-gradient(120deg,#042b16 0%,#0fa95e 55%,#00ff66 130%) 0 0/160% 100%;border:1.5px solid #2bdc8a;color:#fff;font-weight:600;font-size:14px;box-shadow:0 0 18px rgba(43,220,138,.32),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s,background-position .35s,border-color .25s,box-shadow .25s}
 nav li>a.talk:hover,nav li:focus-within>a.talk{background-position:100% 0;border-color:#00ff00;color:#fff;transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,255,136,.48),inset 0 1px 0 rgba(255,255,255,.45)}
 nav li>a{position:relative}
 nav li>a:not(.talk)::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:linear-gradient(90deg,#00ff00,#50c878);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,.8,.2,1)}
