@@ -107,13 +107,8 @@ footer li a:hover{color:var(--g)}
 .orbs i:nth-child(3){width:260px;height:260px;background:#fff;opacity:.1;left:45%;top:80%;animation-delay:-10s}
 .orbs::after{content:"";position:absolute;inset:0;background:radial-gradient(620px circle at 88% 10%,rgba(0,255,0,.11),transparent 62%),radial-gradient(520px circle at 6% 80%,rgba(0,255,0,.08),transparent 62%),radial-gradient(420px circle at 55% 45%,rgba(0,255,0,.04),transparent 65%)}
 main,footer{position:relative;z-index:1}
-#swaves{position:fixed;left:0;right:0;bottom:0;height:72vh;z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
-.wave-svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
-.wave-back{animation:waveDrift 18s linear infinite;opacity:.75}
-.wave-mid{animation:waveDriftReverse 13s linear infinite;opacity:.85}
-.wave-front{animation:waveDrift 9.5s linear infinite;filter:drop-shadow(0 -2px 10px rgba(0,255,136,.55))}
-@keyframes waveDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes waveDriftReverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+#swaves{position:fixed;left:0;right:0;bottom:0;height:78vh;z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
+#xmb-wave{position:absolute;inset:0;width:100%;height:100%;display:block}
 section.alt{background:rgba(8,17,12,.5)}
 section+section{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(43,220,138,.4),transparent) 1}
 .btn{position:relative;overflow:hidden}
@@ -224,11 +219,7 @@ footer li a:hover{color:#00ff00}
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="swaves" aria-hidden="true">
- <svg class="wave-svg wave-back" viewBox="0 0 2880 400" preserveAspectRatio="none"><defs><linearGradient id="wg1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0" spreadMethod="repeat"><stop offset="0%" stop-color="#021a10" stop-opacity="0.75"/><stop offset="50%" stop-color="#065f46" stop-opacity="0.55"/><stop offset="100%" stop-color="#021a10" stop-opacity="0.75"/></linearGradient></defs><path fill="url(#wg1)" d="M0,90 C240,10 480,170 720,90 C960,10 1200,170 1440,90 C1680,10 1920,170 2160,90 C2400,10 2640,170 2880,90 L2880,400 L0,400 Z"/><path fill="none" stroke="rgba(16,185,129,0.35)" stroke-width="2" vector-effect="non-scaling-stroke" d="M0,90 C240,10 480,170 720,90 C960,10 1200,170 1440,90 C1680,10 1920,170 2160,90 C2400,10 2640,170 2880,90"/></svg>
- <svg class="wave-svg wave-mid" viewBox="0 0 2880 400" preserveAspectRatio="none"><defs><linearGradient id="wg2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0" spreadMethod="repeat"><stop offset="0%" stop-color="#000000" stop-opacity="0.82"/><stop offset="35%" stop-color="#059669" stop-opacity="0.32"/><stop offset="70%" stop-color="#00ff88" stop-opacity="0.22"/><stop offset="100%" stop-color="#000000" stop-opacity="0.82"/></linearGradient></defs><path fill="url(#wg2)" d="M0,130 C260,200 460,40 720,130 C980,200 1180,40 1440,130 C1700,200 1900,40 2160,130 C2420,200 2620,40 2880,130 L2880,400 L0,400 Z"/><path fill="none" stroke="rgba(0,255,136,0.45)" stroke-width="2" vector-effect="non-scaling-stroke" d="M0,130 C260,200 460,40 720,130 C980,200 1180,40 1440,130 C1700,200 1900,40 2160,130 C2420,200 2620,40 2880,130"/></svg>
- <svg class="wave-svg wave-front" viewBox="0 0 2880 400" preserveAspectRatio="none"><defs><linearGradient id="wg3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0" spreadMethod="repeat"><stop offset="0%" stop-color="#000000" stop-opacity="0.96"/><stop offset="50%" stop-color="#032619" stop-opacity="0.92"/><stop offset="100%" stop-color="#000000" stop-opacity="0.96"/></linearGradient><linearGradient id="neonStroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0" spreadMethod="repeat"><stop offset="0%" stop-color="#059669"/><stop offset="30%" stop-color="#00ff88"/><stop offset="70%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><path fill="url(#wg3)" d="M0,170 C220,105 500,215 720,170 C940,105 1220,215 1440,170 C1660,105 1940,215 2160,170 C2380,105 2660,215 2880,170 L2880,400 L0,400 Z"/><path fill="none" stroke="url(#neonStroke)" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M0,170 C220,105 500,215 720,170 C940,105 1220,215 1440,170 C1660,105 1940,215 2160,170 C2380,105 2660,215 2880,170"/></svg>
-</div>
+<div id="swaves" aria-hidden="true"><canvas id="xmb-wave"></canvas></div>
 <header>
  <div class="wrap nav">
   <a class="logo" href="#home" aria-label="Think Silicon home"><span class="lg lg-s" role="img" aria-label="Think Silicon logo"></span></a>
@@ -505,6 +496,75 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
  c().then(()=>{const h=document.documentElement;h.style.scrollBehavior="auto";t.scrollIntoView();h.style.scrollBehavior="";history.pushState(null,"","#"+id);
   t.querySelectorAll(".rv").forEach(el=>{el.classList.remove("in","done");io.observe(el)});
   return new Promise(r=>setTimeout(r,140))}).then(u).then(()=>{pt.className="pt";pt.replaceChildren();busy=false})});
+/* PS3 XMB-inspired fluid silk wave & stardust */
+(()=>{
+ const cv=$("xmb-wave");if(!cv)return;
+ const cx=cv.getContext("2d");
+ let W=0,H=0,D=Math.min(devicePixelRatio||1,2),t=0;
+ const dust=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),r:.7+Math.random()*1.6,vx:(Math.random()-.5)*.00025,vy:-.00018-Math.random()*.00035,p:Math.random()*6.28}));
+ function fit(){W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(W*D));cv.height=Math.max(1,Math.round(H*D));cx.setTransform(D,0,0,D,0,0)}
+ addEventListener("resize",fit);fit();
+ const yBack=(x,tm)=>H*.36+Math.sin(x*.0024+tm*.42)*H*.085+Math.cos(x*.0013-tm*.28)*H*.045;
+ const yTop=(x,tm)=>H*.48+Math.sin(x*.0028+tm*.78)*H*.105+Math.sin(x*.0049-tm*.56)*H*.042+Math.cos(x*.0015+tm*.35)*H*.03;
+ const yBot=(x,tm)=>H*.55+Math.sin(x*.0025+tm*.62+1.25)*H*.10+Math.cos(x*.0042+tm*.48)*H*.052+Math.sin(x*.0017-tm*.4)*H*.03;
+ const yFront=(x,tm)=>H*.69+Math.sin(x*.0031-tm*.65)*H*.075+Math.cos(x*.0018+tm*.45)*H*.035;
+ function frame(){
+  t+=.016;cx.clearRect(0,0,W,H);
+  const step=Math.max(10,Math.floor(W/90));
+  // 1. Back deep emerald veil
+  cx.beginPath();cx.moveTo(0,H);
+  for(let x=0;x<=W+step;x+=step)cx.lineTo(x,yBack(x,t));
+  cx.lineTo(W,H);cx.closePath();
+  const bgG=cx.createLinearGradient(0,H*.2,0,H);
+  bgG.addColorStop(0,"rgba(6,78,50,.48)");bgG.addColorStop(1,"rgba(2,14,9,.72)");
+  cx.fillStyle=bgG;cx.fill();
+  cx.beginPath();
+  for(let x=0;x<=W+step;x+=step){const y=yBack(x,t);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.strokeStyle="rgba(16,185,129,.24)";cx.lineWidth=1.2;cx.stroke();
+  // 2. Middle PS3 XMB twisting translucent silk ribbon
+  cx.beginPath();
+  for(let x=0;x<=W+step;x+=step){const y=yTop(x,t);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+  for(let x=W+step;x>=0;x-=step)cx.lineTo(x,yBot(x,t));
+  cx.closePath();
+  const ribG=cx.createLinearGradient(0,H*.32,W,H*.72);
+  ribG.addColorStop(0,"rgba(5,150,105,.10)");ribG.addColorStop(.32,"rgba(43,220,138,.26)");ribG.addColorStop(.62,"rgba(167,243,208,.20)");ribG.addColorStop(1,"rgba(16,185,129,.10)");
+  cx.fillStyle=ribG;cx.fill();
+  // Inner silk filaments for organic PS3 XMB sheen
+  [0,.33,.66,1].forEach((f,idx)=>{
+   cx.beginPath();
+   for(let x=0;x<=W+step;x+=step){
+    const yt=yTop(x,t),yb=yBot(x,t),y=yt+(yb-yt)*f;
+    x?cx.lineTo(x,y):cx.moveTo(x,y);
+   }
+   cx.strokeStyle=idx===0?"rgba(167,243,208,.58)":idx===3?"rgba(43,220,138,.45)":"rgba(110,231,183,.18)";
+   cx.lineWidth=idx===0||idx===3?1.5:.9;
+   if(idx===0){cx.shadowColor="rgba(43,220,138,.55)";cx.shadowBlur=12}else cx.shadowBlur=0;
+   cx.stroke();
+  });
+  cx.shadowBlur=0;
+  // 3. Front deep blackish-green wave
+  cx.beginPath();cx.moveTo(0,H);
+  for(let x=0;x<=W+step;x+=step)cx.lineTo(x,yFront(x,t));
+  cx.lineTo(W,H);cx.closePath();
+  const fgG=cx.createLinearGradient(0,H*.55,0,H);
+  fgG.addColorStop(0,"rgba(3,28,18,.88)");fgG.addColorStop(1,"rgba(2,10,7,.98)");
+  cx.fillStyle=fgG;cx.fill();
+  cx.beginPath();
+  for(let x=0;x<=W+step;x+=step){const y=yFront(x,t);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+  const crG=cx.createLinearGradient(0,0,W,0);
+  crG.addColorStop(0,"rgba(5,150,105,.25)");crG.addColorStop(.5,"rgba(0,255,136,.6)");crG.addColorStop(1,"rgba(5,150,105,.25)");
+  cx.strokeStyle=crG;cx.lineWidth=1.8;cx.shadowColor="rgba(0,255,136,.45)";cx.shadowBlur=10;cx.stroke();cx.shadowBlur=0;
+  // 4. Floating XMB stardust motes
+  for(const p of dust){
+   p.x=(p.x+p.vx+1)%1;p.y=(p.y+p.vy+1)%1;
+   const a=.18+.38*Math.abs(Math.sin(t*1.6+p.p));
+   cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,Math.PI*2);
+   cx.fillStyle=`rgba(185,255,220,${a})`;cx.fill();
+  }
+  if(!rm)requestAnimationFrame(frame);
+ }
+ frame();
+})();
 </script>
 </body>
 </html>
