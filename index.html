@@ -112,8 +112,8 @@ main,footer{position:relative;z-index:1}
 section.alt{background:rgba(3,7,5,.72)}
 section+section{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(43,220,138,.4),transparent) 1}
 .btn{position:relative;overflow:hidden}
-.btn.pri{background:linear-gradient(120deg,#000 0%,#03210a 48%,#00e600 125%) 0 0/160% 100%;color:#fff;border-color:#00ff00;text-shadow:0 1px 3px rgba(0,0,0,.7);box-shadow:0 8px 24px rgba(0,255,0,.18)}
-.btn.pri:hover{background-position:100% 0}
+.btn.pri{border:0!important;border-radius:9999px;background:linear-gradient(135deg,#4ade80 0%,#10b981 55%,#059669 100%);color:#02140a;font-weight:700;text-shadow:none;box-shadow:0 8px 26px rgba(16,185,129,.36);transition:transform .25s,box-shadow .25s,filter .25s}
+.btn.pri:hover{filter:brightness(1.08);box-shadow:0 10px 32px rgba(43,220,138,.52);transform:translateY(-2px)}
 .btn.pri::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnShine 4s ease-in-out 2s infinite}
 .hero .wrap>*{animation:rvIn .9s both}
 .hero .wrap>:nth-child(1){--hx:-60px}.hero .wrap>:nth-child(2){--hx:0px;animation-delay:.15s}.hero .wrap>:nth-child(3){--hx:60px;animation-delay:.3s}.hero .wrap>:nth-child(4){animation-delay:.45s}.hero .wrap>:nth-child(5){animation-delay:.6s}
@@ -160,18 +160,22 @@ section+section{border-top:1px solid transparent;border-image:linear-gradient(90
 /* solid header + type-led boxless design */
 :root{--mu:#adc0b5}
 header{background:#050a07;-webkit-backdrop-filter:none;backdrop-filter:none}
-.card,.pills,.pill,.device,form,.tabs button,.vals span,.tag,.tag.w,.btn.sec,.dd,.hero .btn.sec{background:none!important;border:0!important;box-shadow:none!important}
+.card,.device,form,.tabs button,.vals span,.tag,.tag.w,.btn.sec,.dd,.hero .btn.sec{background:none!important;border:0!important;box-shadow:none!important}
 .card,.pill,.btn,.tag,.vals span,.tabs button,.device,form,input,select,textarea{backface-visibility:hidden}
 .dd{background:#07110b!important}
-.pills{padding:0;gap:40px}
+.pills{background:rgba(5,16,10,.72);border:1px solid rgba(43,220,138,.22);border-radius:18px;padding:14px;gap:14px;backdrop-filter:blur(10px);box-shadow:0 18px 45px rgba(0,0,0,.55)}
+.pill{background:rgba(8,24,15,.82);border:1px solid rgba(43,220,138,.26);border-radius:12px;padding:16px 18px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pill b{font-weight:700;font-size:16px}
+.pill:hover{transform:translateY(-4px);border-color:rgba(74,222,128,.65);box-shadow:0 10px 26px rgba(16,185,129,.22)}
 .card{padding:22px 0;transition:transform .45s cubic-bezier(.22,.8,.2,1)}
 .card:hover,.card.rv.in:hover{transform:translateY(-8px)}
-.card h3,.pill b,.mv h3{transition:transform .45s cubic-bezier(.22,.8,.2,1)}
-.card:hover h3,.pill:hover b{transform:translateX(8px);background:linear-gradient(90deg,#00ff00,#50c878 60%,#0b8f5a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.card h3,.pill b,.mv h3,.sec-h h2,.showcase-title,.bd ul li,.legend span,.ptags span,footer h4,.hero .sub,.sec-h p{transition:transform .35s cubic-bezier(.22,.8,.2,1),color .3s,filter .3s}
+.card h3{font-weight:700;font-size:20px}
+.card p{color:#bdd1c6}
+.card:hover h3,.pill:hover b,.showcase-title:hover,.step:hover h3{transform:translateX(6px);background:linear-gradient(90deg,#6eff9e,#2bdc8a 60%,#10b981);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.sec-h h2:hover,.bd h2:hover{filter:brightness(1.18) drop-shadow(0 0 18px rgba(43,220,138,.35))}
+.bd ul li:hover,.legend span:hover,.ptags span:hover,footer h4:hover,.sec-h p:hover,.hero .sub:hover,.card:hover p,.pill:hover span{color:#6eff9e}
 .card p,.pill span{transition:color .35s}
-.card:hover p,.pill:hover span{color:#fff}
-.pill{transition:transform .25s}
-.pill:hover{transform:translateY(-4px)}
 .card .more::after{content:"\2192";display:inline-block;margin-left:8px;transition:transform .35s cubic-bezier(.22,.8,.2,1)}
 .card .more:hover::after{transform:translateX(8px)}
 .tag,.tag.w{padding:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7fd3a8;transition:letter-spacing .4s,color .3s}
@@ -189,8 +193,8 @@ header{background:#050a07;-webkit-backdrop-filter:none;backdrop-filter:none}
 .btn.sec::after{content:"\2192";margin-left:10px;display:inline-block;transition:transform .35s cubic-bezier(.22,.8,.2,1)}
 .btn.sec:hover{transform:translateY(-3px);color:#00ff00}
 .btn.sec:hover::after{transform:translateX(8px)}
-nav li>a.talk{display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;margin-left:10px;padding:11px 22px;border-radius:9999px;background:linear-gradient(120deg,#042b16 0%,#0fa95e 55%,#00ff66 130%) 0 0/160% 100%;border:1.5px solid #2bdc8a;color:#fff;font-weight:600;font-size:14px;box-shadow:0 0 18px rgba(43,220,138,.32),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s,background-position .35s,border-color .25s,box-shadow .25s}
-nav li>a.talk:hover,nav li:focus-within>a.talk{background-position:100% 0;border-color:#00ff00;color:#fff;transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,255,136,.48),inset 0 1px 0 rgba(255,255,255,.45)}
+nav li>a.talk{display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;margin-left:10px;padding:11px 22px;border-radius:9999px;background:linear-gradient(135deg,#4ade80 0%,#10b981 55%,#059669 100%);border:0!important;color:#02140a;font-weight:700;font-size:14px;box-shadow:0 6px 22px rgba(16,185,129,.34);transition:transform .25s,filter .25s,box-shadow .25s}
+nav li>a.talk:hover,nav li:focus-within>a.talk{filter:brightness(1.08);color:#02140a;transform:translateY(-2px);box-shadow:0 10px 28px rgba(43,220,138,.5)}
 nav li>a{position:relative}
 nav li>a:not(.talk)::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:linear-gradient(90deg,#00ff00,#50c878);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,.8,.2,1)}
 nav li:hover>a:not(.talk)::after{transform:scaleX(1)}
@@ -232,7 +236,7 @@ footer li a:hover{color:#00ff00}
    <ul>
     <li><a href="#home">Home</a></li>
     <li><a href="#company" aria-haspopup="true">Company</a><div class="dd"><a href="#company">About Us</a><a href="#mission">Mission &amp; Vision</a><a href="#company">Leadership &amp; Team</a><a href="#journey">Our Journey</a><a href="#industries">Industries We Serve</a><a href="#bangladesh">Our Commitment to Bangladesh</a><a href="#insights">Insights &amp; Resources</a><a href="#careers">Careers</a></div></li>
-    <li><a href="#services" aria-haspopup="true">Services</a><div class="dd"><a href="#services">Software Development</a><a href="#services">AI &amp; Intelligent Automation</a><a href="#services">Cloud &amp; Digital Infrastructure</a><a href="#services">Cybersecurity</a><a href="#services">Data &amp; Database Solutions</a><a href="#services">UI/UX &amp; Digital Experience</a><a href="#build">Software We Build</a><a href="#advanced">Advanced AI &amp; Technology</a></div></li>
+    <li><a href="#services" aria-haspopup="true">Services</a><div class="dd"><a href="#services">Software Development</a><a href="#services">AI &amp; Intelligent Automation</a><a href="#services">Cloud &amp; Digital Infrastructure</a><a href="#services">Cybersecurity</a><a href="#services">Data &amp; Database Solutions</a><a href="#services">UI/UX &amp; Digital Experience</a><a href="#advanced">Advanced AI &amp; Technology</a></div></li>
     <li><a href="#products" aria-haspopup="true">Products &amp; Solutions</a><div class="dd"><a href="#products">Our Products</a><a href="#showcase">Product Showcase</a><a href="#solutions">Our Solutions</a><a href="#contact">Product Demonstrations</a></div></li>
     <li><a href="#work" aria-haspopup="true">Our Work</a><div class="dd"><a href="#work">Projects</a><a href="#work">Portfolio</a><a href="#work">Case Studies</a><a href="#work">Pilot Programmes</a></div></li>
     <li><a href="#innovation" aria-haspopup="true">Innovation</a><div class="dd"><a href="#innovation">Research &amp; Development</a><a href="#innovation">Emerging Technologies</a><a href="#innovation">Future Initiatives</a></div></li>
@@ -295,28 +299,21 @@ footer li a:hover{color:#00ff00}
  </div>
 </section>
 
-<section class="alt" id="build">
-  <div class="wrap">
-   <div class="sec-h"><h2>Software we can build for you</h2><p>From everyday business tools to full national-scale platforms, we design, build and support software across many industries.</p></div>
-   <div class="grid g4" id="bld"></div>
-  </div>
- </section>
-
- <section id="advanced">
+ <section class="alt" id="advanced">
   <div class="wrap">
    <div class="sec-h"><h2>Advanced technology, built for you</h2><p>Intelligent, data-driven and next-generation systems that take your organisation well beyond ordinary software.</p></div>
    <div class="grid g3" id="adv"></div>
   </div>
  </section>
 
- <section class="alt" id="products">
+ <section id="products">
  <div class="wrap">
   <div class="sec-h"><h2>Our live products</h2><p>Four live SaaS platforms, enterprise management systems, and consumer web applications engineered and deployed by Think Silicon.</p></div>
   <div class="grid g2" id="prod"></div>
  </div>
 </section>
 
-<section id="showcase">
+<section class="alt" id="showcase">
  <div class="wrap">
   <div class="sec-h"><h2>Product showcase</h2><p>Interactive preview of our four live platforms in production.</p></div>
   <div class="stage" id="dev">
@@ -447,7 +444,7 @@ footer li a:hover{color:#00ff00}
   <div class="fgrid">
    <div><a class="logo" href="#home" aria-label="Think Silicon home"><span class="lg lg-m" role="img" aria-label="Think Silicon logo"></span></a><p style="margin:14px 0 8px">We build software, deliver tailored solutions and develop local talent in Bangladesh.</p><p><b style="color:var(--w)">Being normal was never an option.</b></p></div>
    <div><h4>Company</h4><ul><li><a href="#company">About Us</a></li><li><a href="#mission">Mission &amp; Vision</a></li><li><a href="#company">Leadership</a></li><li><a href="#journey">Our Journey</a></li><li><a href="#bangladesh">Our Commitment to Bangladesh</a></li></ul></div>
-   <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#build">Software We Build</a></li><li><a href="#advanced">Advanced Technology</a></li><li><a href="#products">Products</a></li><li><a href="#solutions">Solutions</a></li><li><a href="#work">Projects</a></li><li><a href="#innovation">Innovation</a></li><li><a href="#insights">Insights</a></li></ul></div>
+   <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#advanced">Advanced Technology</a></li><li><a href="#products">Products</a></li><li><a href="#solutions">Solutions</a></li><li><a href="#work">Projects</a></li><li><a href="#innovation">Innovation</a></li><li><a href="#insights">Insights</a></li></ul></div>
    <div><h4>Opportunities</h4><ul><li><a href="#careers">Careers</a></li><li><a href="#contact">Become a Partner</a></li><li><a href="#contact">Institutional Collaboration</a></li><li><a href="#contact">Government Collaboration</a></li><li><a href="#contact">Investor Relations</a></li></ul></div>
    <div><h4>Legal &amp; Connect</h4><ul><li><a href="#home">Privacy Policy</a></li><li><a href="#home">Terms &amp; Conditions</a></li><li><a href="#contact">Email</a></li><li><a href="#contact">LinkedIn</a></li><li><a href="#contact">Facebook</a></li></ul></div>
   </div>
@@ -487,8 +484,6 @@ tabs.onclick=e=>{const b=e.target.closest("button");if(b){show(+b.dataset.i);res
 const stg=document.querySelector(".stage");stg.addEventListener("mouseenter",()=>clearInterval(tm));stg.addEventListener("mouseleave",restart);
 show(0);restart();
 /* scroll reveal */
-const bld=[["Point of Sale (POS)","Fast billing, stock and daily sales reports for shops, supermarkets and cafés."],["Banking & Finance Systems","Secure core banking, accounts, transactions, statements and audit trails."],["Restaurant Table Booking","Live table availability, reservations, reminders and customer management."],["Ticket Booking","Online booking and QR tickets for events, cinemas, buses, trains and launches."],["Hotel & Resort Management","Rooms, bookings, front desk, housekeeping and billing in one system."],["E-commerce & Marketplaces","Online stores and multi-vendor marketplaces with local payment options."],["Hospital & Clinic Management","Patient records, appointments, prescriptions, labs and billing."],["School & University Management","Admissions, results, attendance, fees and parent communication."],["HR, Payroll & Attendance","Employee records, leave, biometric attendance and salary processing."],["Inventory & Warehouse","Real-time stock, purchasing, barcode tracking and multi-branch control."],["Accounting & Billing","Invoices, ledgers, taxes and financial reports that stay accurate."],["CRM & Sales Pipeline","Track leads, follow-ups, deals and customer history in one place."],["Delivery & Fleet Tracking","Live vehicle tracking, route planning and delivery status for customers."],["Mobile Wallet & Payments","Wallet apps and gateway integration with mobile banking and cards."],["E-Learning Platforms","Courses, live classes, quizzes, certificates and progress tracking."],["Real Estate & Property","Listings, tenants, rent collection, maintenance and agreements."],["Government e-Services","Citizen portals, digital applications, approvals and records."],["Queue & Appointment Systems","Token systems and online scheduling that reduce waiting time."],["Microfinance & Savings","Member groups, loans, installments and collection management."],["Custom ERP Platforms","One connected system for finance, operations, people and supply chain."]];
-$("bld").innerHTML=bld.map((s,i)=>`<div class="card"><span class="tag">${String(i+1).padStart(2,"0")}</span><h3>${s[0]}</h3><p>${s[1]}</p><a class="more" href="#contact">Discuss this project</a></div>`).join("");
 const adv=[["AI Automation & Intelligent Workflows","Automate approvals, data entry, reporting and repetitive decisions end to end."],["AI Assistants, Chat & Voice","Bangla and English assistants that answer customers, staff and citizens around the clock."],["Computer Vision","Face, number-plate and object recognition, plus automated visual quality inspection."],["Predictive Analytics","Forecast demand, sales, risk and maintenance needs from your own data."],["Document Intelligence","Read, classify and extract data from scanned and Bangla documents automatically."],["IoT & Smart Monitoring","Connected sensors and live dashboards for factories, farms, buildings and cities."],["Blockchain & Secure Records","Tamper-proof records, verifiable certificates and transparent audit trails."],["Digital Twins & GIS Mapping","Live virtual models and map-based platforms for infrastructure and planning."],["Fraud Detection & Risk Scoring","Real-time detection of unusual activity for banks, payments and public services."]];
 $("adv").innerHTML=adv.map(s=>`<div class="card"><span class="tag w">Advanced</span><h3>${s[0]}</h3><p>${s[1]}</p><a class="more" href="#contact">Explore this solution</a></div>`).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add("in");setTimeout(()=>t.classList.add("done"),1000);io.unobserve(t)}}),{threshold:.12});
